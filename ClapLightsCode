@@ -1,0 +1,41 @@
+int digitalpin = 3;
+int ledpin = 2;
+bool ledOn = false;
+int ClapCount = 0;
+unsigned long LastClap = 0;
+
+void setup() {
+  pinMode(digitalpin, INPUT);                             //makes variable digitalpin a input
+  pinMode(ledpin, OUTPUT);                                //makes variable ledpin a output
+}
+
+void loop() {
+  int sound = digitalRead(digitalpin);                    //makes sound read the input of digitalpin
+
+  if(sound == HIGH){                                      //if sound reads a input and Current minus LastClap is <= 2000 milliseconds increase ClapCount by 1
+    unsigned long Current = millis();                     //else make ClapCount 1
+
+    if(Current - LastClap <= 2000){
+      ClapCount++;
+    }else{ ClapCount = 1;
+    }
+  
+
+  LastClap = Current;                                     //This makes LastClap = Current which then  allows the second if statment to function
+
+  if(ClapCount == 2){                                     //If ClapCount is 1 then turn ledOn OFF
+    ledOn = !ledOn;
+    if(ledOn == true){
+      digitalWrite(ledpin, HIGH);                         //if ledOn is true then output HIGH on ledpin and print that LED is on
+      Serial.println("Double clap - LED is ON now!");
+    }else {
+      digitalWrite(ledpin, LOW);                          //if ledOn is false then output LOW on ledpin and print that LED is off
+      Serial.println("Double clap - LED is OFF now!");
+    }
+    ClapCount = 0;                                        //reset ClapCount to 0
+  }
+  delay(200);
+  }
+}
+
+
